@@ -60,5 +60,20 @@ if [ $? -ne 0 ]
        VALIDATE $? "creating expense user"
 else
       echo -e "expense user is already exists...$Y skipping $N"
-fi       
+fi
+
+mkdir -p /app       #it will create the app folder
+VALIDATE $? "creating /app folder"
+
+curl -o /tmp/backend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expense-backend-v2.zip
+VALIDATE $? "downloading backend application code"
+
+cd /app
+
+unzip /tmp/backend.zip
+VALIDATE $? "extracting the backend application code"
+
+
+
+
 
