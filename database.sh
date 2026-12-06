@@ -60,5 +60,5 @@ if [ $? -ne 0 ]
        mysql_secure_installation --set-root-pass ExpenseApp@1
     else
        echo -e "mysql root password is already setup...$Y skipping $N" | tee -a $log_file  
-VALIDATE $? "setting up root password" | tee -a $log_file
+VALIDATE $? "setting up root password" 
 
