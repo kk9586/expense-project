@@ -75,7 +75,7 @@ VALIDATE $? "extracting the backend application code"
 
 npm install
 
-cp /home/ec2-user/expense-project/backend.service /etc/systemd/system/backend.service
+cp /home/ec2-user/expense-project/backend.service  /etc/systemd/system/backend.service
 #here we have created backend.service file and copied and pasted to systemd location, here we can
 #access vim due to we are running a script , only humans can access vim editor manually.
 
