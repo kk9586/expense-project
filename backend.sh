@@ -75,7 +75,31 @@ VALIDATE $? "extracting the backend application code"
 
 npm install
 
-pwd
+cp /home/ec2-user/expense-project/backend.service /etc/systemd/system/backend.service
+#here we have created backend.service file and copied and pasted to systemd location, here we can
+#access vim due to we are running a script , only humans can access vim editor manually.
+
+#before we start the backend service , we have download the mysql and connect to database server 
+#otherwise we get connection errors.
+
+#load the data before running
+
+dnf install mysql -y 
+VALIDATE $? "installing mysql client"
+
+mysql -h 172.31.31.175 -uroot -pExpenseApp@1 < /app/schema/backend.sql
+VALIDATE $? "schema loading"
+
+#now we can start the backend service
+
+systemctl daemon-reload
+VALIDATE $? "daemon-reload"
+
+systemctl enable backend
+VALIDATE $? "enable backend"
+
+systemctl restart backend
+VALIDATE $? "restart backend"
 
 
 
