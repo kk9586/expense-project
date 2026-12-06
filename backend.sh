@@ -52,6 +52,13 @@ VALIDATE $? "enable nodejs:20"
 dnf install nodejs -y &>>$log_file
 VALIDATE $? "installing nodejs"
 
-useradd expense &>>$log_file
-VALIDATE $? "creating expense user"
+id expense 
+if [ $? -ne 0 ]
+   then 
+       echo -e "expense user is not exists.. $G creating $N"
+       useradd expense &>>$log_file
+       VALIDATE $? "creating expense user"
+else
+      echo -e "expense user is already exists...$Y skipping $N"
+fi       
 
