@@ -1,0 +1,54 @@
+log_folder="/var/log/database"
+script_name=$(echo $0 | cut -d "." -f1)
+time_stamp=$(date +%Y-%m-%d-%H-%M-%S)
+log_file="$log_folder/$script_name-$time_stamp.log"
+mkdir -p $log_folder
+
+
+
+
+USERID=$(id -u)
+#echo "user id is $USERID"
+
+R="\e[31m"
+G="\e[32m"
+Y="\e[33m"
+N="\e[0m"
+
+
+CHECK_ROOT(){
+if [ $USERID -ne 0 ]
+   then
+       echo "please run as root previleges"| tee -a $log_file
+       exit 1
+fi
+}
+
+
+
+VALIDATE(){
+
+    if [ $1 -ne 0 ]
+       then 
+           echo -e "$2 is $R failed...$N please check" | tee -a $log_file
+        else
+           echo -e "$2 is...$G success $N" | tee -a $log_file
+    fi          
+}
+
+echo "script started executing at $(date)" | tee -a $log_file
+
+CHECK_ROOT
+
+dnf module disable nodejs -y &>>$log_file
+VALIDATE $? "disable default nodejs"
+
+dnf module enable nodejs:20 -y &>>$log_file
+VALIDATE $? "enable nodejs:20"
+
+dnf install nodejs -y &>>$log_file
+VALIDATE $? "installing nodejs"
+
+useradd expense &>>$log_file
+VALIDATE $? "creating expense user"
+
