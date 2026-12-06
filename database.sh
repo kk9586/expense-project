@@ -36,7 +36,7 @@ VALIDATE(){
        then 
            echo -e "$2 is $R failed...$N please check" | tee -a $log_file
         else
-           echo -e "$2 is...$G success" | tee -a $log_file
+           echo -e "$2 is...$G success $N" | tee -a $log_file
     fi          
 }
 
@@ -53,6 +53,12 @@ VALIDATE $? "enabling mysql-server"
 systemctl start mysqld
 VALIDATE $? "starting mysql-server"
 
-mysql_secure_installation --set-root-pass ExpenseApp@1
-VALIDATE $? "setting up root password"
+mysql -h 172.31.31.175 -u root -pExpenseApp@1 -e "show databases;" &>>$log_file
+if [ $? -ne 0 ]
+   then 
+       echo -e " $Y mysql root password is not setup...setting now $N"
+       mysql_secure_installation --set-root-pass ExpenseApp@1
+    else
+       echo -e "mysql root password is already setup...$Y skipping $N" | tee -a $log_file  
+VALIDATE $? "setting up root password" | tee -a $log_file
 
