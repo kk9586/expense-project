@@ -73,6 +73,10 @@ rm -rf /app/*     #remove the existing code
 unzip /tmp/backend.zip
 VALIDATE $? "extracting the backend application code"
 
+npm install
+
+pwd
+
 
 
 
