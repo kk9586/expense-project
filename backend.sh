@@ -84,22 +84,24 @@ cp /home/ec2-user/expense-project/backend.service  /etc/systemd/system/backend.s
 
 #load the data before running
 
-dnf install mysql -y 
-VALIDATE $? "installing mysql client"
+#dnf install mysql -y 
+#VALIDATE $? "installing mysql client"
 
-mysql -h 172.31.16.220 -uroot -pExpenseApp@1 < /app/schema/backend.sql
-VALIDATE $? "schema loading"
+#mysql -h 172.31.16.220 -uroot -pExpenseApp@1 < /app/schema/backend.sql
+#VALIDATE $? "schema loading"
 
 #now we can start the backend service
 
 systemctl daemon-reload
 VALIDATE $? "daemon-reload"
 
+systemctl enable backend
+VALIDATE $? "enable backend" 
+
 systemctl start backend
 VALIDATE $? "restart backend"
 
-systemctl enable backend
-VALIDATE $? "enable backend"
+
 
 
 
