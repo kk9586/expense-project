@@ -49,7 +49,7 @@ VALIDATE $? "listing nodejs versions"
 dnf module disable nodejs -y &>>$log_file
 VALIDATE $? "disable default nodejs"
 
-dnf module enable nodejs:24 -y &>>$log_file
+dnf module enable nodejs:26 -y &>>$log_file
 VALIDATE $? "enable nodejs:24"
 
 dnf install nodejs -y &>>$log_file
