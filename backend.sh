@@ -50,7 +50,7 @@ dnf module disable nodejs -y &>>$log_file
 VALIDATE $? "disable default nodejs"
 
 dnf module enable nodejs:26 -y &>>$log_file
-VALIDATE $? "enable nodejs:24"
+VALIDATE $? "enable nodejs:26"
 
 dnf install nodejs -y &>>$log_file
 VALIDATE $? "installing nodejs"
