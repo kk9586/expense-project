@@ -107,6 +107,9 @@ VALIDATE $? "installing mysql client"
 mysql -h 172.31.23.102 -uroot -pExpenseApp@1 < /app/schema/backend.sql
 VALIDATE $? "schema loading"
 
+systemctl restart backend
+VALIDATE $? "restart backend"
+
 
 
 
