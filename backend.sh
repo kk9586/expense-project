@@ -95,11 +95,11 @@ VALIDATE $? "schema loading"
 systemctl daemon-reload
 VALIDATE $? "daemon-reload"
 
+systemctl start backend
+VALIDATE $? "restart backend"
+
 systemctl enable backend
 VALIDATE $? "enable backend"
-
-systemctl restart backend
-VALIDATE $? "restart backend"
 
 
 
