@@ -64,7 +64,7 @@ cp /home/ec2-user/expense-project/frontend.service /etc/nginx/default.d/expense.
 #here we are placing costume configuration into default.d folder to connect to backend server.
 
 systemctl restart nginx      #Restart Nginx Service to load the changes of the configuration.
-
+VALIDATE $? "restart nginx"
 
 
 
