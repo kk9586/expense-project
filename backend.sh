@@ -99,7 +99,10 @@ systemctl enable backend
 VALIDATE $? "enable backend" 
 
 systemctl start backend
-VALIDATE $? "restart backend"
+VALIDATE $? "start backend"
+
+dnf install mysql -y 
+VALIDATE $? "installing mysql client"
 
 
 
