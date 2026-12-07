@@ -45,10 +45,10 @@ CHECK_ROOT
 dnf install nginx -y 
 VALIDATE $? "install nginx"
 
-dnf enable nginx -y
+systemctl enable nginx -y
 VALIDATE $? "enable nginx"
 
-dnf start nginx -y
+systemctl start nginx -y
 VALIDATE $? "start nginx"
 
 rm -rf /usr/share/nginx/html/*    #Remove the default content that web server is serving.
