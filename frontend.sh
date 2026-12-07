@@ -60,6 +60,11 @@ curl -o /tmp/frontend.zip https://expense-builds.s3.us-east-1.amazonaws.com/expe
 cd /usr/share/nginx/html         #Extract the frontend content here.where we removed default content.
 unzip /tmp/frontend.zip
 
-pwd
+cp /home/ec2-user/expense-project/frontend.service /etc/nginx/default.d/expense.conf
+#here we are placing costume configuration into default.d folder to connect to backend server.
+
+systemctl restart nginx      #Restart Nginx Service to load the changes of the configuration.
+
+
 
 
