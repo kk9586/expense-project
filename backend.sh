@@ -43,11 +43,14 @@ echo "script started executing at $(date)" | tee -a $log_file
 
 CHECK_ROOT
 
+dnf module list nodejs
+VALIDATE $? "listing nodejs versions"
+
 dnf module disable nodejs -y &>>$log_file
 VALIDATE $? "disable default nodejs"
 
-dnf module enable nodejs:20 -y &>>$log_file
-VALIDATE $? "enable nodejs:20"
+dnf module enable nodejs:24 -y &>>$log_file
+VALIDATE $? "enable nodejs:24"
 
 dnf install nodejs -y &>>$log_file
 VALIDATE $? "installing nodejs"
